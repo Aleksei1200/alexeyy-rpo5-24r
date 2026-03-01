@@ -1,0 +1,60 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Редактировать' if ad else 'Добавить' }} рекламу — QazNews Admin{% endblock %}
+{% block page_title %}{{ 'Редактировать рекламу' if ad else 'Добавить рекламу' }}{% endblock %}
+{% block content %}
+
+<div style="margin-bottom:16px;">
+  <a href="/admin/ads" class="btn btn-sm btn-view">← Назад к списку</a>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>Название рекламы *</label>
+      <input type="text" name="title" value="{{ ad.title if ad else '' }}" placeholder="Например: Kaspi Bank — удобные кредиты" required>
+    </div>
+
+    <div class="form-group">
+      <label>URL баннера (изображение) *</label>
+      <input type="text" name="image" value="{{ ad.image if ad else '' }}" placeholder="https://images.unsplash.com/..." required id="imgUrl">
+      <div class="form-hint">Прямая ссылка на картинку баннера</div>
+    </div>
+
+    {% if ad %}
+    <div class="form-group">
+      <label>Текущий баннер</label>
+      <img src="{{ ad.image }}" id="imgPreview" style="width:100%; max-height:180px; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.09);" alt="">
+    </div>
+    {% else %}
+    <div id="previewWrap" style="display:none; margin-bottom:20px;">
+      <label>Предпросмотр</label>
+      <img id="imgPreview" src="" style="width:100%; max-height:180px; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.09);" alt="">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label>Ссылка (куда ведёт реклама) *</label>
+      <input type="text" name="link" value="{{ ad.link if ad else '' }}" placeholder="https://example.com" required>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" style="background:#27ae60;">{{ '💾 Сохранить' if ad else '➕ Добавить рекламу' }}</button>
+      <a href="/admin/ads" class="btn btn-view">Отмена</a>
+    </div>
+  </form>
+</div>
+
+<script>
+const imgUrl = document.getElementById('imgUrl');
+const imgPreview = document.getElementById('imgPreview');
+const previewWrap = document.getElementById('previewWrap');
+if (imgUrl) {
+  imgUrl.addEventListener('input', function() {
+    const url = this.value.trim();
+    if (imgPreview) imgPreview.src = url;
+    if (previewWrap && url) previewWrap.style.display = 'block';
+  });
+}
+</script>
+
+{% endblock %}

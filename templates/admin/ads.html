@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}Реклама — QazNews Admin{% endblock %}
+{% block page_title %}Управление рекламой{% endblock %}
+{% block content %}
+
+<div style="display:flex; gap:12px; margin-bottom:20px;">
+  <a href="/admin/ads/add" class="btn btn-primary" style="background:#27ae60;">+ Добавить рекламу</a>
+</div>
+
+<div class="table-wrap">
+  <div class="table-header">
+    <h2>Все рекламные баннеры ({{ ads|length }})</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Баннер</th><th>Название</th><th>Ссылка</th><th>Дата</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+      {% for ad in ads %}
+      <tr>
+        <td><img src="{{ ad.image }}" class="td-img" alt=""></td>
+        <td style="font-weight:600;">{{ ad.title }}</td>
+        <td>
+          <a href="{{ ad.link }}" target="_blank" style="color:#5dade2; font-size:13px;">
+            {{ ad.link[:40] }}{% if ad.link|length > 40 %}...{% endif %}
+          </a>
+        </td>
+        <td style="color:rgba(255,255,255,0.4); font-size:13px;">{{ ad.created_at[:10] if ad.created_at else '—' }}</td>
+        <td style="white-space:nowrap;">
+          <a href="/admin/ads/edit/{{ ad.id }}" class="btn btn-sm btn-edit">✏️ Изменить</a>
+          <form method="post" action="/admin/ads/delete/{{ ad.id }}" style="display:inline;" onsubmit="return confirm('Удалить эту рекламу?')">
+            <button type="submit" class="btn btn-sm btn-delete">🗑 Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="text-align:center; padding:40px; color:rgba(255,255,255,0.3);">Нет рекламных баннеров</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

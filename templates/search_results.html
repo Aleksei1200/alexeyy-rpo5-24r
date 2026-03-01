@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Результаты поиска "{{ query }}" — QazNews{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <h1>Результаты поиска</h1>
+  {% if query %}
+  <p>По запросу «<strong style="color:var(--gold)">{{ query }}</strong>» найдено: {{ posts|length }} материалов</p>
+  {% endif %}
+</div>
+
+<section>
+  <div class="container">
+    <div style="margin-bottom: 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <form action="/search-results" method="get" style="flex: 1; min-width: 280px; max-width: 500px;">
+        <div class="search-input-group" style="border-width: 1px;">
+          <input type="text" name="q" value="{{ query }}" placeholder="Поиск..." style="padding: 11px 16px; font-size: 15px;">
+          <button type="submit" style="padding: 11px 20px; font-size: 14px;">Найти</button>
+        </div>
+      </form>
+      <a href="/all-news" style="color: rgba(255,255,255,0.4); font-size: 13px; white-space: nowrap;">← Все новости</a>
+    </div>
+
+    {% if posts %}
+    <div class="news-grid">
+      {% for post in posts %}
+      <a href="/read-news/{{ post.id }}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.cat_color }}20; color:{{ post.cat_color }};">{{ post.cat_name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at[:10] if post.created_at else '' }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="icon">😔</div>
+      <h3>Ничего не найдено</h3>
+      <p>По запросу «{{ query }}» материалов не обнаружено. Попробуйте другие ключевые слова.</p>
+      <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/all-news" style="padding: 10px 24px; background: var(--red); color: var(--white); border-radius: 4px; font-weight: 700; font-size: 14px;">Все новости</a>
+        <a href="/search" style="padding: 10px 24px; background: var(--dark3); color: var(--white); border-radius: 4px; font-weight: 700; font-size: 14px; border: 1px solid var(--border);">Новый поиск</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+{% if not posts and query %}
+window.addEventListener('load', function() {
+  alert('По запросу "{{ query }}" ничего не найдено. Попробуйте изменить запрос.');
+});
+{% endif %}
+</script>
+
+{% endblock %}

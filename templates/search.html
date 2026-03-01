@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Поиск — QazNews{% endblock %}
+{% block content %}
+
+<div class="search-form-wrap">
+  <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+  <h2>Поиск новостей</h2>
+  <p>Введите ключевые слова для поиска по всем материалам QazNews</p>
+
+  <form action="/search-results" method="get">
+    <div class="search-input-group">
+      <input
+        type="text"
+        name="q"
+        placeholder="Например: Казахстан, Спорт, Бизнес..."
+        autofocus
+        required
+        minlength="2"
+      >
+      <button type="submit">Найти</button>
+    </div>
+  </form>
+
+  <div style="margin-top: 40px;">
+    <div style="color: rgba(255,255,255,0.4); font-size: 13px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Категории</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+      {% for cat in categories %}
+      <a href="/category/{{ cat.slug }}"
+         style="padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 600;
+                background: {{ cat.color }}20; color: {{ cat.color }};
+                border: 1px solid {{ cat.color }}40;
+                transition: background 0.2s;">
+        {{ cat.name }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

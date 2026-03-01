@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} — QazNews{% endblock %}
+{% block content %}
+
+<div class="page-hero" style="border-left: 4px solid {{ category.color }}; padding-left: calc(20px + 16px);">
+  <div class="container" style="padding: 0;">
+    <span class="badge" style="background:{{ category.color }}25; color:{{ category.color }}; margin-bottom: 10px; display: inline-block;">Категория</span>
+    <h1>{{ category.name }}</h1>
+    <p>{{ posts|length }} материалов в данной категории</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    {% if posts %}
+    <div class="news-grid">
+      {% for post in posts %}
+      <a href="/read-news/{{ post.id }}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.cat_color }}20; color:{{ post.cat_color }};">{{ post.cat_name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at[:10] if post.created_at else '' }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="icon">📂</div>
+      <h3>Нет новостей</h3>
+      <p>В категории «{{ category.name }}» пока нет материалов</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

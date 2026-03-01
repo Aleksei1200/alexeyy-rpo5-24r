@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}QazNews — Актуальные новости Казахстана{% endblock %}
+{% block content %}
+
+{% if latest_posts %}
+<section style="padding: 28px 0 0;">
+  <div class="container">
+    <div class="section-title">Главные новости</div>
+    <div class="layout-two" style="margin-bottom: 20px;">
+      {% for post in latest_posts[:2] %}
+      <a href="/read-news/{{ post.id }}" class="hero-post" {% if loop.first %}style="grid-row: span 2"{% endif %}>
+        <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy">
+        <div class="hero-overlay">
+          <span class="hero-cat" style="background:{{ post.cat_color }}20; color:{{ post.cat_color }}; border: 1px solid {{ post.cat_color }}40;">{{ post.cat_name }}</span>
+          <div class="hero-title">{{ post.title }}</div>
+          <div class="hero-excerpt">{{ post.excerpt }}</div>
+          <div class="hero-date">{{ post.created_at[:10] if post.created_at else '' }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="news-grid">
+      {% for post in latest_posts[2:] %}
+      <a href="/read-news/{{ post.id }}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.cat_color }}20; color:{{ post.cat_color }};">{{ post.cat_name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at[:10] if post.created_at else '' }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if ads %}
+<section>
+  <div class="container">
+    <div class="section-title">Реклама</div>
+    <div class="ads-grid">
+      {% for ad in ads %}
+      <a href="{{ ad.link }}" class="ad-card" target="_blank" rel="noopener">
+        <img src="{{ ad.image }}" alt="{{ ad.title }}" loading="lazy">
+        <div class="ad-overlay">
+          <div class="ad-title">{{ ad.title }}</div>
+        </div>
+        <span class="ad-badge">Реклама</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if random_posts %}
+<section>
+  <div class="container">
+    <div class="section-title">Также читают</div>
+    <div class="news-grid">
+      {% for post in random_posts %}
+      <a href="/read-news/{{ post.id }}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.cat_color }}20; color:{{ post.cat_color }};">{{ post.cat_name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at[:10] if post.created_at else '' }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
