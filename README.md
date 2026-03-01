@@ -1,6 +1,6 @@
-# QazNews — Новостной портал
+QazNews — Новостной портал
 
-## 🚀 КАК ЗАПУСТИТЬ
+## КАК ЗАПУСТИТЬ
 
 ### Windows:
 1. Установи Python: https://python.org (поставь галочку "Add to PATH")
@@ -21,7 +21,7 @@ python app.py
 
 ---
 
-## 🔑 АДМИН-ПАНЕЛЬ
+## АДМИН-ПАНЕЛЬ
 
 URL: http://127.0.0.1:5000/admin
 
@@ -34,15 +34,4 @@ URL: http://127.0.0.1:5000/admin
 
 ---
 
-## Деплой на PythonAnywhere
 
-1. Загрузи папку на pythonanywhere.com
-2. Web → Add new web app → Manual config → Python 3.10
-3. В WSGI-файле:
-
-import sys
-sys.path.insert(0, '/home/USERNAME/qaznews')
-from app import app as application, init_db
-init_db()
-
-4. Reload → готово
